@@ -8,7 +8,8 @@ rm -rf build
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
 clang -fobjc-arc -O2 -Wall -arch arm64 -mmacosx-version-min=13.0 \
-  -framework Cocoa -framework ApplicationServices -framework ServiceManagement \
+  -framework Cocoa -framework Carbon -framework ApplicationServices -framework ServiceManagement \
+  -framework UniformTypeIdentifiers \
   main.m -o "$APP/Contents/MacOS/MiddleTap"
 
 cp Info.plist "$APP/Contents/Info.plist"
